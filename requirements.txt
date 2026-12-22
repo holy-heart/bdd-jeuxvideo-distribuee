@@ -1,0 +1,8 @@
+faker>=30
+psycopg[binary]>=3.2
+pytest>=8
+matplotlib>=3.8
+
+# Seulement pour ces bases :
+# oracledb>=2
+# neo4j>=5

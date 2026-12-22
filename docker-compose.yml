@@ -1,0 +1,69 @@
+# Une base à la fois, chacune dans son profil :
+#   docker compose --profile postgresql up -d
+#   docker compose --profile oracle up -d        environ 2 Go de mémoire
+#   docker compose --profile neo4j up -d
+#   docker compose --profile cassandra up -d     quatre nœuds, environ 6 Go de mémoire
+# Les mots de passe viennent du fichier .env. Tout est réservé aux essais en local.
+
+x-cassandra: &cassandra
+  image: cassandra:5.0
+  profiles: [cassandra]
+  volumes:
+    - ./donnees/petit/cassandra:/donnees:ro
+    - ./cassandra:/scripts:ro
+  healthcheck:
+    test: ["CMD-SHELL", "nodetool status | grep -q \"^UN.*$$(hostname -i)\""]
+    interval: 15s
+    timeout: 10s
+    retries: 30
+
+x-noeud: &noeud
+  CASSANDRA_CLUSTER_NAME: JeuxCluster
+  CASSANDRA_SEEDS: noeud1
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  CASSANDRA_DC: dc1
+  MAX_HEAP_SIZE: 768M
+  HEAP_NEWSIZE: 128M
+
+services:
+  postgresql:
+    image: postgres:16
+    profiles: [postgresql]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_MOT_DE_PASSE:?à renseigner dans .env}
+      POSTGRES_DB: boutique
+    ports: ["127.0.0.1:5432:5432"]
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    profiles: [oracle]
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_MOT_DE_PASSE:?à renseigner dans .env}
+      APP_USER: ${ORACLE_UTILISATEUR:-boutique}
+      APP_USER_PASSWORD: ${ORACLE_MOT_DE_PASSE}
+    ports: ["127.0.0.1:1521:1521"]
+
+  neo4j:
+    image: neo4j:5-community
+    profiles: [neo4j]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_MOT_DE_PASSE:?à renseigner dans .env}
+    volumes: ["./donnees/petit:/var/lib/neo4j/import:ro"]
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+
+  # Les nœuds rejoignent le cluster l'un après l'autre, comme les quatre machines virtuelles du projet.
+  noeud1:
+    <<: *cassandra
+    environment: *noeud
+  noeud2:
+    <<: *cassandra
+    environment: *noeud
+    depends_on: {noeud1: {condition: service_healthy}}
+  noeud3:
+    <<: *cassandra
+    environment: *noeud
+    depends_on: {noeud2: {condition: service_healthy}}
+  noeud4:
+    <<: *cassandra
+    environment: *noeud
+    depends_on: {noeud3: {condition: service_healthy}}

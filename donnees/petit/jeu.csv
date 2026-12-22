@@ -1,0 +1,101 @@
+id,nom,date_sortie,prix,stock,id_editeur
+1,Les Gardiens de Minuit,1997-10-19,59.99,3548,13
+2,Les Héritiers de Basalte,1995-12-08,69.99,7981,18
+3,Les Ombres des Lucioles,2020-01-05,59.99,1428,18
+4,Les Ombres des Brumes,2014-05-05,9.99,6951,4
+5,Les Marées de Sel,2012-07-15,14.99,5555,12
+6,Les Pilotes des Abysses,2016-09-15,39.99,4285,15
+7,Les Archives des Brumes,2009-08-07,79.99,1368,8
+8,Les Pilotes des Abysses 2,1999-02-24,59.99,7438,1
+9,La Station du Lagon,2000-02-13,29.99,525,8
+10,La Forge de Corail,2011-11-18,39.99,0,2
+11,Les Héritiers d'Hiver,2014-07-23,59.99,2010,8
+12,Le Royaume du Canyon,1998-05-11,14.99,4072,12
+13,Le Serment des Lucioles,2014-08-25,14.99,4580,12
+14,La Tour de Basalte,2004-11-26,19.99,7171,2
+15,Les Pilotes d'Hiver,2005-03-31,59.99,7338,7
+16,La Course des Brumes,2010-04-11,9.99,5016,17
+17,Le Convoi des Brumes,2002-01-28,59.99,2061,6
+18,Les Pilotes du Désert,2019-05-23,39.99,0,15
+19,Les Moissons des Neiges,2000-03-23,49.99,6376,16
+20,La Tour des Cendres,2019-10-29,9.99,7883,2
+21,Les Archives des Neiges,1997-11-12,39.99,1517,10
+22,La Course des Cendres,2010-11-05,49.99,1605,13
+23,La Tour des Étoiles,2014-02-22,79.99,2930,17
+24,La Ligue du Désert,1997-03-08,29.99,2847,7
+25,Le Labyrinthe des Cendres,2021-06-14,14.99,7576,19
+26,Les Pilotes de Basalte,2008-06-28,14.99,7456,11
+27,Les Moissons de Minuit,2018-05-13,14.99,3412,5
+28,Les Ombres de Minuit,2010-03-22,69.99,2407,7
+29,La Traversée des Lucioles,2011-09-16,9.99,3526,13
+30,Les Ombres des Cendres,1996-02-15,19.99,5187,5
+31,Les Héritiers des Brumes,2003-10-07,14.99,5197,18
+32,Le Convoi de Fer,2003-05-30,29.99,6916,3
+33,Les Archives du Couchant,1998-12-16,49.99,103,18
+34,Les Héritiers des Cendres,2012-07-12,69.99,1338,17
+35,La Cité des Abysses,2009-01-09,79.99,815,3
+36,La Course de Minuit,2013-06-22,9.99,3014,5
+37,Le Phare de Minuit,1999-02-28,19.99,2767,13
+38,La Tour du Nord,2004-01-15,79.99,6238,5
+39,Le Phare de Corail,2016-09-02,29.99,4733,14
+40,Le Dernier Rempart de Sel,2011-10-01,14.99,7373,18
+41,La Station du Couchant,2004-02-16,79.99,4452,17
+42,Les Archives de Verre,2014-11-30,69.99,4051,10
+43,Les Moissons du Couchant,1999-02-09,39.99,2019,6
+44,La Station du Lagon 2,2006-07-17,39.99,6586,10
+45,La Forge des Cendres,1995-05-07,19.99,5210,20
+46,Le Convoi des Neiges,2020-10-18,19.99,6420,20
+47,Les Marées du Canyon,2008-01-15,19.99,7079,7
+48,Le Serment des Lucioles 2,2003-11-14,39.99,1311,13
+49,Les Gardiens des Lucioles,1997-07-05,79.99,4218,6
+50,Le Royaume des Étoiles,2021-01-02,29.99,1089,12
+51,La Course de Sel,2002-02-12,79.99,2114,20
+52,Les Ombres des Étoiles,1997-04-12,39.99,1158,18
+53,La Traversée du Nord,2002-10-01,39.99,6776,8
+54,Les Moissons de Papier,2002-04-10,59.99,5223,11
+55,La Ligue de Verre,2013-09-30,79.99,7722,14
+56,La Course de Verre,2011-02-05,69.99,0,16
+57,La Course du Couchant,2020-04-16,39.99,3535,17
+58,Le Royaume du Lagon,2000-09-16,69.99,5000,20
+59,La Cité des Abysses 2,2007-12-31,69.99,7182,19
+60,La Forge d'Hiver,2020-10-22,39.99,22,7
+61,Les Moissons de Verre,2000-01-24,9.99,2257,7
+62,Le Phare de Sel,2003-08-29,69.99,3674,9
+63,La Forge des Cendres 2,1996-02-16,69.99,2248,13
+64,Le Labyrinthe du Canyon,2013-12-30,69.99,1995,3
+65,Les Moissons du Volcan,2017-02-26,79.99,4251,15
+66,Le Convoi des Abysses,2021-01-26,39.99,3556,2
+67,Les Moissons du Volcan 2,2019-07-19,9.99,0,4
+68,Les Ombres des Étoiles 2,2001-08-27,59.99,4990,20
+69,Les Marées du Désert,2013-05-10,49.99,3844,3
+70,Le Phare des Étoiles,2015-10-06,29.99,633,1
+71,Le Labyrinthe de Sel,1995-04-08,39.99,5839,18
+72,Le Dernier Rempart du Lagon,2016-07-13,69.99,0,16
+73,La Tour de Fer,2014-11-09,19.99,0,19
+74,Les Héritiers de Fer,2003-04-09,59.99,4436,20
+75,La Course du Canyon,1995-12-18,69.99,5023,4
+76,Le Phare de Verre,2012-09-18,79.99,5258,2
+77,La Forge du Nord,2014-06-29,49.99,1086,17
+78,Les Moissons de Corail,1998-11-11,79.99,1266,18
+79,Les Moissons du Couchant 2,2006-06-11,29.99,6055,17
+80,Le Labyrinthe de Verre,2001-11-03,9.99,5777,10
+81,Les Gardiens du Lagon,1999-05-27,39.99,203,15
+82,Le Phare des Neiges,1997-06-15,79.99,6577,14
+83,Les Pilotes des Lucioles,2013-06-16,14.99,1803,16
+84,Les Pilotes du Lagon,2013-04-20,29.99,6678,17
+85,La Cité des Neiges,2012-09-29,14.99,738,18
+86,Les Moissons d'Hiver,1999-05-29,9.99,386,18
+87,La Ligue des Brumes,2013-05-21,59.99,4230,12
+88,Le Serment de Fer,1995-10-08,69.99,5850,15
+89,La Station du Canyon,2003-07-20,49.99,5318,17
+90,La Ligue d'Hiver,2003-01-13,19.99,5953,19
+91,Les Gardiens de Minuit 2,2002-01-25,29.99,4211,9
+92,Le Phare du Lagon,2012-11-13,9.99,6752,16
+93,La Station de Fer,2005-08-01,19.99,4182,4
+94,La Course de Corail,2003-01-19,29.99,2423,9
+95,Les Archives des Étoiles,1999-02-05,14.99,2036,9
+96,Le Serment de Sel,1996-07-19,9.99,0,10
+97,La Cité des Brumes,1997-05-11,79.99,7018,4
+98,La Ligue des Étoiles,2006-11-03,79.99,0,15
+99,Les Marées des Lucioles,2020-09-07,69.99,5032,14
+100,La Course du Couchant 2,2010-01-19,39.99,0,2

@@ -1,0 +1,6 @@
+id,nom,taux_remise
+1,Aucune,0
+2,Bienvenue,0.1
+3,Soldes,0.25
+4,Fin de série,0.5
+5,Déstockage,0.75
