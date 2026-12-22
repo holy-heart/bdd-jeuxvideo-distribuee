@@ -1,0 +1,71 @@
+{
+  "ca_mensuel": {
+    "conditions": {
+      "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "paniers": 500000,
+      "lignes": 1282519
+    },
+    "avant": {
+      "mesures": 30,
+      "mediane_ms": 133.575,
+      "min_ms": 128.809,
+      "max_ms": 147.01,
+      "p95_ms": 136.844
+    },
+    "apres": {
+      "mesures": 30,
+      "mediane_ms": 2.376,
+      "min_ms": 2.301,
+      "max_ms": 2.909,
+      "p95_ms": 2.471
+    }
+  },
+  "historique_client": {
+    "conditions": {
+      "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "paniers": 500000,
+      "lignes": 1282519
+    },
+    "avant": {
+      "mesures": 30,
+      "mediane_ms": 61.777,
+      "min_ms": 58.1,
+      "max_ms": 67.868,
+      "p95_ms": 65.283
+    },
+    "apres": {
+      "mesures": 30,
+      "mediane_ms": 0.466,
+      "min_ms": 0.393,
+      "max_ms": 0.739,
+      "p95_ms": 0.68
+    }
+  },
+  "recommandations": {
+    "conditions": {
+      "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "paniers": 100000,
+      "lignes": 255561
+    },
+    "avant": {
+      "mesures": 3,
+      "mediane_ms": 64903.442,
+      "min_ms": 64892.038,
+      "max_ms": 66559.073,
+      "p95_ms": null
+    },
+    "apres": {
+      "mesures": 30,
+      "mediane_ms": 338.634,
+      "min_ms": 322.853,
+      "max_ms": 354.49,
+      "p95_ms": 350.17
+    }
+  }
+}

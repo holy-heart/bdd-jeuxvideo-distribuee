@@ -1,0 +1,106 @@
+{
+  "postgresql": {
+    "version": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "paniers_au_depart": 500000,
+    "clients": 50000,
+    "jeux": 2000,
+    "essais": [
+      {
+        "connexions": 1,
+        "duree_s": 20.0,
+        "operations_par_s": 745.2,
+        "refus_stock": 698,
+        "detail": {
+          "commande": {
+            "operations": 6716,
+            "mediane_ms": 1.8,
+            "p95_ms": 2.7,
+            "max_ms": 16.03
+          },
+          "paiement": {
+            "operations": 6426,
+            "mediane_ms": 0.91,
+            "p95_ms": 1.21,
+            "max_ms": 6.32
+          },
+          "suivi": {
+            "operations": 1185,
+            "mediane_ms": 0.64,
+            "p95_ms": 1.03,
+            "max_ms": 4.42
+          },
+          "statistiques": {
+            "operations": 578,
+            "mediane_ms": 1.35,
+            "p95_ms": 2.62,
+            "max_ms": 4.49
+          }
+        }
+      },
+      {
+        "connexions": 4,
+        "duree_s": 20.0,
+        "operations_par_s": 1273.9,
+        "refus_stock": 1273,
+        "detail": {
+          "commande": {
+            "operations": 11479,
+            "mediane_ms": 3.87,
+            "p95_ms": 7.17,
+            "max_ms": 29.08
+          },
+          "paiement": {
+            "operations": 10918,
+            "mediane_ms": 2.19,
+            "p95_ms": 4.63,
+            "max_ms": 17.62
+          },
+          "suivi": {
+            "operations": 2080,
+            "mediane_ms": 1.57,
+            "p95_ms": 3.96,
+            "max_ms": 7.71
+          },
+          "statistiques": {
+            "operations": 1010,
+            "mediane_ms": 2.64,
+            "p95_ms": 5.6,
+            "max_ms": 10.89
+          }
+        }
+      },
+      {
+        "connexions": 8,
+        "duree_s": 20.0,
+        "operations_par_s": 1285.6,
+        "refus_stock": 1242,
+        "detail": {
+          "commande": {
+            "operations": 11664,
+            "mediane_ms": 7.55,
+            "p95_ms": 13.86,
+            "max_ms": 31.84
+          },
+          "paiement": {
+            "operations": 10956,
+            "mediane_ms": 4.63,
+            "p95_ms": 9.32,
+            "max_ms": 32.16
+          },
+          "suivi": {
+            "operations": 2092,
+            "mediane_ms": 3.17,
+            "p95_ms": 7.95,
+            "max_ms": 15.26
+          },
+          "statistiques": {
+            "operations": 1018,
+            "mediane_ms": 5.12,
+            "p95_ms": 9.71,
+            "max_ms": 16.57
+          }
+        }
+      }
+    ]
+  }
+}

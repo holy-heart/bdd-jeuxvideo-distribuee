@@ -1,0 +1,90 @@
+{
+  "stock_mis_en_vente": 20,
+  "acheteurs": 100,
+  "connexions": 10,
+  "essais": 10,
+  "sans_verrou": [
+    {
+      "ventes": 29,
+      "stock_final": -9
+    },
+    {
+      "ventes": 29,
+      "stock_final": -9
+    },
+    {
+      "ventes": 27,
+      "stock_final": -7
+    },
+    {
+      "ventes": 28,
+      "stock_final": -8
+    },
+    {
+      "ventes": 29,
+      "stock_final": -9
+    },
+    {
+      "ventes": 28,
+      "stock_final": -8
+    },
+    {
+      "ventes": 28,
+      "stock_final": -8
+    },
+    {
+      "ventes": 27,
+      "stock_final": -7
+    },
+    {
+      "ventes": 25,
+      "stock_final": -5
+    },
+    {
+      "ventes": 27,
+      "stock_final": -7
+    }
+  ],
+  "avec_verrous": [
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    },
+    {
+      "ventes": 20,
+      "stock_final": 0
+    }
+  ]
+}

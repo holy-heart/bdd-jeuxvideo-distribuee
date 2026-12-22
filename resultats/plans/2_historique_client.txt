@@ -1,0 +1,70 @@
+SANS INDEX
+
+SELECT p.id, p.date_achat, j.nom, l.quantite, l.prix_unitaire FROM panier p JOIN ligne_panier l ON l.id_panier = p.id
+                 JOIN jeu j ON j.id = l.id_jeu WHERE p.id_client = 2 AND p.achete ORDER BY p.date_achat
+
+Gather Merge  (cost=22506.93..22509.96 rows=26 width=42) (actual time=106.168..106.420 rows=17 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=12315
+  ->  Sort  (cost=21506.90..21506.93 rows=13 width=42) (actual time=100.119..100.124 rows=6 loops=3)
+        Sort Key: p.date_achat
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=12315
+        Worker 0:  Sort Method: quicksort  Memory: 25kB
+        Worker 1:  Sort Method: quicksort  Memory: 25kB
+        ->  Nested Loop  (cost=6708.51..21506.66 rows=13 width=42) (actual time=46.816..100.093 rows=6 loops=3)
+              Buffers: shared hit=12299
+              ->  Parallel Hash Join  (cost=6708.23..21502.82 rows=13 width=23) (actual time=46.790..100.042 rows=6 loops=3)
+                    Hash Cond: (l.id_panier = p.id)
+                    Buffers: shared hit=12246
+                    ->  Parallel Seq Scan on ligne_panier l  (cost=0.00..13391.83 rows=534383 width=19) (actual time=0.005..42.081 rows=427506 loops=3)
+                          Buffers: shared hit=8048
+                    ->  Parallel Hash  (cost=6708.17..6708.17 rows=5 width=8) (actual time=13.897..13.898 rows=2 loops=3)
+                          Buckets: 1024  Batches: 1  Memory Usage: 104kB
+                          Buffers: shared hit=4104
+                          ->  Parallel Seq Scan on panier p  (cost=0.00..6708.17 rows=5 width=8) (actual time=1.561..13.819 rows=2 loops=3)
+                                Filter: (achete AND (id_client = 2))
+                                Rows Removed by Filter: 166664
+                                Buffers: shared hit=4104
+              ->  Index Scan using jeu_pkey on jeu j  (cost=0.28..0.30 rows=1 width=27) (actual time=0.006..0.007 rows=1 loops=17)
+                    Index Cond: (id = l.id_jeu)
+                    Buffers: shared hit=53
+Planning:
+  Buffers: shared hit=14
+Planning Time: 0.256 ms
+Execution Time: 106.454 ms
+
+
+AVEC INDEX
+
+SELECT p.id, p.date_achat, j.nom, l.quantite, l.prix_unitaire FROM panier p JOIN ligne_panier l ON l.id_panier = p.id
+                 JOIN jeu j ON j.id = l.id_jeu WHERE p.id_client = 2 AND p.achete ORDER BY p.date_achat
+
+Sort  (cost=212.29..212.37 rows=31 width=42) (actual time=0.064..0.065 rows=17 loops=1)
+  Sort Key: p.date_achat
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=91
+  ->  Nested Loop  (cost=5.24..211.52 rows=31 width=42) (actual time=0.021..0.059 rows=17 loops=1)
+        Buffers: shared hit=91
+        ->  Nested Loop  (cost=4.96..202.37 rows=31 width=23) (actual time=0.014..0.033 rows=17 loops=1)
+              Buffers: shared hit=40
+              ->  Bitmap Heap Scan on panier p  (cost=4.53..58.25 rows=12 width=8) (actual time=0.006..0.011 rows=7 loops=1)
+                    Recheck Cond: (id_client = 2)
+                    Filter: achete
+                    Rows Removed by Filter: 2
+                    Heap Blocks: exact=9
+                    Buffers: shared hit=12
+                    ->  Bitmap Index Scan on ix_panier_client  (cost=0.00..4.53 rows=14 width=0) (actual time=0.004..0.004 rows=9 loops=1)
+                          Index Cond: (id_client = 2)
+                          Buffers: shared hit=3
+              ->  Index Scan using ligne_panier_id_panier_id_jeu_key on ligne_panier l  (cost=0.43..11.98 rows=3 width=19) (actual time=0.002..0.002 rows=2 loops=7)
+                    Index Cond: (id_panier = p.id)
+                    Buffers: shared hit=28
+        ->  Index Scan using jeu_pkey on jeu j  (cost=0.28..0.30 rows=1 width=27) (actual time=0.001..0.001 rows=1 loops=17)
+              Index Cond: (id = l.id_jeu)
+              Buffers: shared hit=51
+Planning:
+  Buffers: shared hit=30
+Planning Time: 0.204 ms
+Execution Time: 0.081 ms

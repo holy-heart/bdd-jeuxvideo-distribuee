@@ -1,0 +1,32 @@
+ÉCRITURE DIRECTE
+
+SELECT SUM(total) FROM panier WHERE TO_CHAR(date_achat, 'MM') = '12' AND TO_CHAR(date_achat, 'YYYY') = '2024' AND achete
+
+Finalize Aggregate  (cost=10312.57..10312.58 rows=1 width=32) (actual time=76.238..78.123 rows=1 loops=1)
+  Buffers: shared hit=3388 read=716
+  ->  Gather  (cost=10312.35..10312.56 rows=2 width=32) (actual time=73.556..78.105 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=3388 read=716
+        ->  Partial Aggregate  (cost=9312.35..9312.36 rows=1 width=32) (actual time=66.510..66.511 rows=1 loops=3)
+              Buffers: shared hit=3388 read=716
+              ->  Parallel Seq Scan on panier  (cost=0.00..9312.33 rows=5 width=6) (actual time=54.695..65.773 rows=6778 loops=3)
+                    Filter: (achete AND (to_char((date_achat)::timestamp with time zone, 'MM'::text) = '12'::text) AND (to_char((date_achat)::timestamp with time zone, 'YYYY'::text) = '2024'::text))
+                    Rows Removed by Filter: 159888
+                    Buffers: shared hit=3388 read=716
+Planning Time: 0.088 ms
+Execution Time: 78.149 ms
+
+
+ÉCRITURE RETENUE
+
+SELECT SUM(total) FROM panier WHERE achete AND date_achat >= '2024-12-01' AND date_achat < '2025-01-01'
+
+Aggregate  (cost=709.75..709.76 rows=1 width=32) (actual time=4.005..4.006 rows=1 loops=1)
+  Buffers: shared hit=82
+  ->  Index Only Scan using ix_panier_date_achat on panier  (cost=0.42..663.60 rows=18459 width=6) (actual time=0.029..2.204 rows=20335 loops=1)
+        Index Cond: ((date_achat >= '2024-12-01'::date) AND (date_achat < '2025-01-01'::date))
+        Heap Fetches: 0
+        Buffers: shared hit=82
+Planning Time: 0.098 ms
+Execution Time: 4.026 ms
